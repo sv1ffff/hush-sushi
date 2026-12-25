@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0a0a0b;
+  --color-ink-2: #111112;
+  --color-ink-3: #191919;
+  --color-ink-4: #232324;
+  --color-ember: #f4511e;
+  --color-ember-2: #ff6a3d;
+  --color-ember-3: #c93c12;
+  --color-bone: #f4f0e9;
+  --color-bone-2: #ebe5db;
+
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-bone);
+    font-family: var(--font-body);
+  }
+
+  ::selection {
+    background: var(--color-ember);
+    color: #fff;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+  }
+}
+
+@layer utilities {
+  .label {
+    font-family: var(--font-body);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  /* soft dissolve so plates float on the charcoal background */
+  .plate-mask {
+    -webkit-mask-image: radial-gradient(
+      ellipse 60% 58% at 50% 50%,
+      #000 52%,
+      rgba(0, 0, 0, 0.92) 66%,
+      transparent 82%
+    );
+    mask-image: radial-gradient(
+      ellipse 60% 58% at 50% 50%,
+      #000 52%,
+      rgba(0, 0, 0, 0.92) 66%,
+      transparent 82%
+    );
+  }
+
+  .plate-mask-soft {
+    -webkit-mask-image: radial-gradient(
+      ellipse 66% 64% at 50% 48%,
+      #000 60%,
+      transparent 88%
+    );
+    mask-image: radial-gradient(
+      ellipse 66% 64% at 50% 48%,
+      #000 60%,
+      transparent 88%
+    );
+  }
+
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.32'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition:
+      opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .animate-marquee {
+    animation: hush-marquee 34s linear infinite;
+  }
+
+  .animate-marquee-slow {
+    animation: hush-marquee 52s linear infinite;
+  }
+}
+
+@keyframes hush-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes hush-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(-1.2deg);
+  }
+}
+
+.float-slow {
+  animation: hush-float 9s ease-in-out infinite;
+}
+
+.float-slower {
+  animation: hush-float 13s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .animate-marquee,
+  .animate-marquee-slow,
+  .float-slow,
+  .float-slower {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

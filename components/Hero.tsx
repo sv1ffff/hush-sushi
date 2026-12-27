@@ -20,7 +20,7 @@ export default function Hero() {
           </Reveal>
 
           <Reveal delay={90}>
-            <h1 className="mt-6 font-display text-[clamp(2.9rem,6.2vw,5.1rem)] font-extrabold leading-[0.92] tracking-[-0.045em] text-bone">
+            <h1 className="mt-6 font-display text-[clamp(2.9rem,6.2vw,5.1rem)] font-extrabold leading-[0.92] tracking-[-0.02em] [word-spacing:0.14em] text-bone">
               Hush Modern
               <br />
               Restaurant

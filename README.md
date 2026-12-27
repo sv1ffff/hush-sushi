@@ -29,3 +29,5 @@ Open http://localhost:3000. `npm run build` writes the static site to `out/`.
 ## Note
 
 A concept project: the restaurant, address, prices and reviews are fictional. Built as a front-end and design exercise.
+
+Deploys: Cloudflare Pages project `hush-sushi-git` runs `npm run build` and publishes `out/` on every push to `main`.
